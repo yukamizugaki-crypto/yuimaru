@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ディナーメニュー一覧 | ゆいまーる美ら島</title>
+  <meta name="description" content="ゆいまーる美ら島の豊富な本格沖縄島料理メニュー。海ぶどうやラフテー、チャンプルーなど多彩なディナーメニューを写真付きでご紹介。">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS (Inherits design tokens) -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    body {
+      background: var(--color-bg-dark);
+      color: var(--color-text-light);
+    }
+    
+    /* Dedicated Header for Menu Page */
+    .menu-page-header {
+      background: rgba(11, 19, 43, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 15px 0;
+    }
+    
+    .menu-header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--color-text-light);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    
+    .back-btn:hover {
+      background: var(--color-primary);
+      color: var(--color-text-light);
+      border-color: transparent;
+      transform: translateX(-4px);
+    }
+    
+    /* Catalog Section Styling */
+    .catalog-section {
+      padding: 60px 0 100px;
+    }
+    
+    .category-title {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--color-primary-light);
+      margin: 50px 0 25px;
+      padding-left: 15px;
+      border-left: 4px solid var(--color-primary-light);
+      letter-spacing: 0.05em;
+    }
+    
+    .category-title:first-of-type {
+      margin-top: 20px;
+    }
+    
+    /* Grid adjustments for catalog */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    
+    /* Custom menu catalog card enhancement */
+    .catalog-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .catalog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 180, 216, 0.25);
+      border-color: rgba(0, 180, 216, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .catalog-img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: #121f3d;
+    }
+    
+    .catalog-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-slow);
+    }
+    
+    .catalog-card:hover .catalog-img {
+      transform: scale(1.06);
+    }
+    
+    .catalog-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    
+    .catalog-item-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    
+    .catalog-item-desc {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.6;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+    
+    .catalog-item-price {
+      font-family: var(--font-title);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-primary-light);
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-top: auto;
+    }
+    
+    .catalog-item-price small {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    
+    /* Footer on Catalog Page */
+    .menu-page-footer {
+      background: #060b1a;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+    
+    .menu-page-footer p {
+      margin-top: 10px;
+    }
+
+    /* Responsive Styling for Menu Catalog Page */
+    @media (max-width: 768px) {
+      .catalog-section {
+        padding: 40px 0 60px;
+      }
+      
+      .section-header .title {
+        font-size: 1.8rem !important;
+      }
+      
+      .category-title {
+        font-size: 1.3rem;
+        margin: 35px 0 20px;
+      }
+      
+      .catalog-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
+      }
+      
+      .catalog-info {
+        padding: 15px;
+      }
+      
+      .catalog-item-title {
+        font-size: 1.05rem;
+      }
+      
+      .catalog-item-desc {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+      
+      .catalog-item-price {
+        font-size: 1.15rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .menu-header-container {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+      
+      .menu-page-header {
+        padding: 12px 0;
+      }
+      
+      .back-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+      }
+      
+      .logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .catalog-grid {
+        grid-template-columns: 1fr; /* スマホではカードを大きく1列で見せる */
+      }
+      
+      .section-header .title {
+        font-size: 1.6rem !important;
+      }
+      
+      .section-header p {
+        font-size: 0.85rem !important;
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu Page Header -->
+  <header class="menu-page-header">
+    <div class="menu-header-container">
+      <a href="index.html" class="logo" style="text-decoration: none;">
+        <span class="logo-en" style="color: #ffffff; font-size: 1.4rem;">YUIMARU</span>
+        <span class="logo-ja" style="color: var(--color-primary-light); font-size: 0.75rem;">ゆいまーる美ら島</span>
+      </a>
+      <a href="index.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> トップページへ戻る
+      </a>
+    </div>
+  </header>
+
+  <!-- Catalog Section -->
+  <main class="catalog-section">
+    <div class="container">
+      
+      <div class="section-header align-center">
+        <span class="subtitle" style="color: var(--color-primary-light);">DINNER MENU</span>
+        <h1 class="title" style="color: #ffffff; font-size: 2.2rem;">ディナーメニューカタログ</h1>
+        <p style="color: rgba(255, 255, 255, 0.8); max-width: 600px; margin: 15px auto 0; font-size: 0.95rem; line-height: 1.6;">
+          泡盛やオリオンビールに抜群に合う、本格沖縄島料理をお楽しみください。<br>
+          ※価格はすべて税込表記（括弧内）を含んでおります。
+        </p>
+      </div>
+
+      <!-- Category 1: 看板メニュー・おすすめ -->
+      <h2 class="category-title">名物 & 看板島料理</h2>
+      <div class="catalog-grid">
+        
+        <!-- Item: 海ぶどう -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/海ぶどう.JPG" alt="ぷちぷち極上海ぶどう" class="catalog-img">
+            <span class="menu-tag" style="top:12px; left:12px;">人気 No.1</span>
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">ぷちぷち極上海ぶどう</h3>
+            <p class="catalog-item-desc">沖縄の綺麗な海で育った新鮮な海ぶどう。特製シークヮーサーポン酢でお召し上がりください。</p>
+            <div class="catalog-item-price">¥680 <small>(税込 ¥748)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: ラフティー -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/ラフティー.JPG" alt="自家製じっくり煮込んだラフテー" class="catalog-img">
+            <span class="menu-tag" style="top:12px; left:12px;">名物</span>
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">自家製じっくり煮込んだラフテー</h3>
+            <p class="catalog-item-desc">泡盛と黒糖で時間をかけてトロトロになるまでじっくり煮込んだ、沖縄風豚の角煮です。</p>
+            <div class="catalog-item-price">¥880 <small>(税込 ¥968)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: タコライス -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/タコライス.JPG" alt="美ら島旨辛タコライス" class="catalog-img">
+            <span class="menu-tag" style="top:12px; left:12px;">大人気</span>
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">美ら島旨辛タコライス</h3>
+            <p class="catalog-item-desc">スパイス香る特製タコスミートとたっぷりのチーズ、フレッシュトマトが抜群の相性！</p>
+            <div class="catalog-item-price">¥980 <small>(税込 ¥1,078)</small></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Category 2: チャンプルー（炒め物） -->
+      <h2 class="category-title">うちなーチャンプルー（炒め物）</h2>
+      <div class="catalog-grid">
+
+        <!-- Item: ゴーヤチャンプルー -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/ゴーヤチャンプルー.JPG" alt="本格ゴーヤチャンプルー" class="catalog-img">
+            <span class="menu-tag" style="top:12px; left:12px;">定番</span>
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">本格ゴーヤチャンプルー</h3>
+            <p class="catalog-item-desc">絶妙な苦味のシャキシャキゴーヤと島豆腐、豚肉を強火でジューシーに炒めた王道の逸品。</p>
+            <div class="catalog-item-price">¥750 <small>(税込 ¥825)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: ふチャンプルー -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/ふチャンプルー.JPG" alt="沖縄車麩のふチャンプルー" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">沖縄車麩のふチャンプルー</h3>
+            <p class="catalog-item-desc">出汁をたっぷり吸い込んだ、もちもちの沖縄車麩（くるまふ）が主役のおすすめ炒め物。</p>
+            <div class="catalog-item-price">¥680 <small>(税込 ¥748)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: ソーミンチャンプルー -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/ソーミンチャンプルー.JPG" alt="ソーミンチャンプルー" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">ソーミンチャンプルー</h3>
+            <p class="catalog-item-desc">極細のそうめんをツナ、ネギとシンプルに炒めました。シメにもおつまみにも抜群です。</p>
+            <div class="catalog-item-price">¥620 <small>(税込 ¥682)</small></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Category 3: 沖縄天ぷら・揚げ物 -->
+      <h2 class="category-title">沖縄天ぷら & 揚げ物</h2>
+      <div class="catalog-grid">
+
+        <!-- Item: もずくの天ぷら -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/もずくの天ぷら.JPG" alt="沖縄もずくの天ぷら" class="catalog-img">
+            <span class="menu-tag" style="top:12px; left:12px;">おすすめ</span>
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">沖縄もずくの天ぷら</h3>
+            <p class="catalog-item-desc">外はサクッ、中は驚くほどモチモチ！もずくの旨みと食感がクセになる伝統の天ぷら。</p>
+            <div class="catalog-item-price">¥580 <small>(税込 ¥638)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: 紅芋の天ぷら -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/紅芋の天ぷら.JPG" alt="紅芋の天ぷら" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">紅芋の天ぷら</h3>
+            <p class="catalog-item-desc">甘くてホクホクした美しい紫色の紅芋をサクサクの天ぷらに。ほのかな塩味が良く合います。</p>
+            <div class="catalog-item-price">¥520 <small>(税込 ¥572)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: スパム天ぷら -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/スパム天ぷら.JPG" alt="スパムのサクサク天ぷら" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">スパムのサクサク天ぷら</h3>
+            <p class="catalog-item-desc">塩気の効いたスパム（ポークマイルド）をサクッと揚げました。ビールのお供に最強です。</p>
+            <div class="catalog-item-price">¥500 <small>(税込 ¥550)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: グルクンの唐揚げ -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/グルクンの唐揚げ.JPG" alt="グルクンの丸ごと唐揚げ" class="catalog-img">
+            <span class="menu-tag" style="top:12px; left:12px;">沖縄美味</span>
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">グルクンの丸ごと唐揚げ</h3>
+            <p class="catalog-item-desc">沖縄の県魚「グルクン」を丸ごと一匹サクサクに揚げました。骨まで美味しく召し上がれます。</p>
+            <div class="catalog-item-price">¥780 <small>(税込 ¥858)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: 天ぷら盛合せ -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/天ぷら盛合せ.JPG" alt="沖縄風天ぷら盛合せ" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">沖縄風天ぷら盛合せ</h3>
+            <p class="catalog-item-desc">もずく、紅芋、スパムなどの沖縄名物食材を贅沢に盛り合わせた、欲張りな天ぷら皿。</p>
+            <div class="catalog-item-price">¥850 <small>(税込 ¥935)</small></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Category 4: スピードおつまみ・サラダ -->
+      <h2 class="category-title">とりあえず逸品 & サラダ</h2>
+      <div class="catalog-grid">
+
+        <!-- Item: もずく酢 -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/もずく酢.JPG" alt="琉球もずく酢" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">琉球もずく酢</h3>
+            <p class="catalog-item-desc">沖縄の美ら海で採れた新鮮なもずく。しっかりとした太さで噛みごたえも抜群です。</p>
+            <div class="catalog-item-price">¥380 <small>(税込 ¥418)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: ミミガー -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/ミミガー.JPG" alt="コリコリ豚耳ミミガー" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">コリコリ豚耳ミミガー</h3>
+            <p class="catalog-item-desc">コリコリ食感がたまらないミミガー（豚の耳皮）。さっぱりとした和え物でお酒に合います。</p>
+            <div class="catalog-item-price">¥450 <small>(税込 ¥495)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: とうふよう -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/とうふよう.JPG" alt="琉球珍味 とうふよう" class="catalog-img">
+            <span class="menu-tag" style="top:12px; left:12px;">珍味</span>
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">琉球珍味 とうふよう</h3>
+            <p class="catalog-item-desc">島豆腐を紅麹と泡盛で自然発酵させた伝統珍味。まるで濃厚なチーズのような深いコク。</p>
+            <div class="catalog-item-price">¥480 <small>(税込 ¥528)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: ポーク玉子とじ -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/ポーク玉子とじ.JPG" alt="ポーク玉子とじ" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">ポーク玉子とじ</h3>
+            <p class="catalog-item-desc">スパム（ポークランチョンミート）とふんわり半熟玉子の黄金コンビ！どこか懐かしい味わい。</p>
+            <div class="catalog-item-price">¥550 <small>(税込 ¥605)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: 青パパイヤのサラダ -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/青パパイヤのサラダ.JPG" alt="シャキシャキ青パパイヤのサラダ" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">シャキシャキ青パパイヤのサラダ</h3>
+            <p class="catalog-item-desc">千切りにした新鮮な青パパイヤの軽快なシャキシャキ食感を特製和風ドレッシングで。</p>
+            <div class="catalog-item-price">¥650 <small>(税込 ¥715)</small></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Category 5: そば・シメ・デザート -->
+      <h2 class="category-title">シメの沖縄そば & デザート</h2>
+      <div class="catalog-grid">
+
+        <!-- Item: 沖縄そば -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/沖縄そば.JPG" alt="伝統沖縄そば" class="catalog-img">
+            <span class="menu-tag" style="top:12px; left:12px;">シメ人気</span>
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">伝統沖縄そば</h3>
+            <p class="catalog-item-desc">豚骨と鰹の極上澄みスープ。モチモチの手揉み太麺の上に柔らかく煮た豚三枚肉をオン。</p>
+            <div class="catalog-item-price">¥800 <small>(税込 ¥880)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: 沖縄焼きそば -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/沖縄焼きそば.JPG" alt="太麺沖縄焼きそば" class="catalog-img">
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">太麺沖縄焼きそば</h3>
+            <p class="catalog-item-desc">沖縄そばの太麺をケチャップ（またはソース）で炒めた、もちもち食感のやみつき焼きそば。</p>
+            <div class="catalog-item-price">¥780 <small>(税込 ¥858)</small></div>
+          </div>
+        </div>
+
+        <!-- Item: サタパンピン -->
+        <div class="catalog-card">
+          <div class="catalog-img-wrapper">
+            <img src="./ディナーメニュー/サタパンピン.JPG" alt="サタパンピン (サーターアンダギー)" class="catalog-img">
+            <span class="menu-tag" style="top:12px; left:12px;">甘味</span>
+          </div>
+          <div class="catalog-info">
+            <h3 class="catalog-item-title">宮古島サタパンピン</h3>
+            <p class="catalog-item-desc">宮古島方言でサーターアンダギーのこと。揚げたてサクサク、ほんのり甘い沖縄風ドーナツ。</p>
+            <div class="catalog-item-price">¥350 <small>(税込 ¥385)</small></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Bottom -->
+      <div style="text-align: center; margin-top: 80px;">
+        <a href="index.html" class="btn btn-secondary" style="padding: 14px 35px; border-radius: 30px;">
+          <i class="fa-solid fa-house"></i> トップページへ戻る
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Menu Page Footer -->
+  <footer class="menu-page-footer">
+    <div class="container">
+      <p>&copy; 2026 ゆいまーる美ら島. All Rights Reserved.</p>
+      <p style="font-size: 0.75rem; color: rgba(255,255,255,0.25);">※ディナー時間帯（17:00〜22:00）のみのご提供となります。</p>
+    </div>
+  </footer>
+
+</body>
+</html>
