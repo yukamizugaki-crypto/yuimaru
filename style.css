@@ -572,8 +572,8 @@ button, input, textarea {
     width: 100%;
   }
   .concept-desc {
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: clamp(11px, 3.4vw, 15px);
+    line-height: 1.8;
   }
   .concept-image {
     width: 100%;
